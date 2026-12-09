@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClanX on Instagram: the first 30 days, by Dhruv Paleja</title>
+<meta name="description" content="A ready-to-post Instagram kit for ClanX: a nine-post grid, three Reel scripts built from the live job board, and a 30-day plan. Made by Dhruv Paleja.">
+<meta property="og:title" content="ClanX on Instagram: the first 30 days">
+<meta property="og:description" content="A nine-post grid, three Reel scripts and a 30-day plan, built from ClanX's own job board. By Dhruv Paleja.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="img/favicon.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans.ttf) format("truetype");font-weight:100 1000;font-display:swap}
+:root{--ink:#192023;--blue:#4d65ff;--mint:#d2eaeb;--cream:#f0ebe3;--paper:#faf8f4;--line:#e3ded5;--mute:#5b6468}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,44px);font-weight:700;margin:10px 0 14px}
+.lede{color:var(--mute);font-size:18px;max-width:640px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(25,32,35,.96);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.wm{font-weight:700;font-size:22px;letter-spacing:-.03em;color:var(--cream)}
+nav .by{color:var(--cream);font-size:14px;opacity:.85}
+nav .by b{color:#fff}
+
+/* hero */
+.hero{background:var(--ink);color:var(--cream);padding:72px 0 96px;border:0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,68px);font-weight:700;color:#fff}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero p{font-size:19px;opacity:.85;margin:22px 0 30px;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.p{background:var(--blue);color:#fff}
+.btn.g{border:1px solid rgba(240,235,227,.35);color:var(--cream)}
+.note{font-size:13px;opacity:.6;margin-top:18px}
+
+/* phone */
+.phone{width:320px;max-width:100%;margin:0 auto;background:#fff;color:#111;border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:8px solid #0e1214}
+.ig-top{display:flex;align-items:center;gap:14px;padding:10px 6px 8px}
+.ig-av{width:62px;height:62px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none;outline:2px solid var(--blue);outline-offset:2px}
+.ig-av img{width:38px}
+.ig-name{font-weight:700;font-size:14px}
+.ig-bio{font-size:12px;color:#333;padding:0 6px 10px;line-height:1.4}
+.ig-hl{display:flex;gap:12px;padding:0 6px 12px}
+.ig-hl span{display:flex;flex-direction:column;align-items:center;font-size:10px;gap:4px}
+.ig-hl i{width:40px;height:40px;border-radius:50%;border:1px solid #ddd;background:var(--mint);display:block}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.mini div{aspect-ratio:4/5;border-radius:2px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.post{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .2s}
+.post:hover{transform:translateY(-3px)}
+.post .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75;display:flex;justify-content:space-between}
+.post h3{font-size:clamp(19px,2.2vw,26px);font-weight:700}
+.post small{font-size:12px;opacity:.75}
+.d{background:var(--ink);color:var(--cream)}
+.b{background:var(--blue);color:#fff}
+.m{background:var(--mint);color:var(--ink)}
+.c{background:var(--cream);color:var(--ink)}
+.post .big{font-size:clamp(54px,7vw,84px);font-weight:700;line-height:.9;letter-spacing:-.04em}
+.bars{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:600}
+.bars div{display:flex;align-items:center;gap:8px}
+.bars b{display:block;height:10px;border-radius:5px;background:var(--blue)}
+.ph{position:absolute;right:14px;top:14px}
+.detail{display:none;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.detail.on{display:block}
+.detail h4{font-size:18px;margin-bottom:6px}
+.detail p{color:var(--mute);font-size:15px}
+.hint{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* reels */
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.reel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.reel .hook{font-size:20px;font-weight:700;line-height:1.25}
+.reel ol{padding-left:18px;color:var(--mute);font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+.reel .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.reel .cap{background:var(--paper);border-radius:10px;padding:12px 14px;font-size:14px}
+.reel .len{font-size:12px;color:var(--mute)}
+
+/* plan */
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.wk{border-radius:16px;padding:24px;background:#fff;border:1px solid var(--line)}
+.wk .n{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.06em}
+.wk h3{font-size:20px;margin:8px 0 12px}
+.wk ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:var(--mute)}
+.wk li:before{content:"→ ";color:var(--ink)}
+
+/* me */
+.me{background:var(--ink);color:var(--cream);border:0}
+.me .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.me h2{color:#fff}
+.me p{opacity:.85;font-size:17px;margin-bottom:14px}
+.acc{display:flex;flex-direction:column;gap:14px}
+.acc div{background:rgba(255,255,255,.06);border:1px solid rgba(240,235,227,.14);border-radius:14px;padding:18px 20px}
+.acc b{color:#fff;font-size:17px}
+.acc span{display:block;font-size:14px;opacity:.75;margin-top:4px}
+.acc .num{font-size:24px;color:var(--mint);font-weight:700;display:block;margin-top:6px}
+.src{font-size:12px;opacity:.5;margin-top:10px}
+footer{background:var(--ink);color:var(--cream);opacity:.9;font-size:13px;padding:28px 0;border-top:1px solid rgba(240,235,227,.12)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+ .hero .wrap,.me .wrap{grid-template-columns:1fr}
+ .reels{grid-template-columns:1fr}
+ .weeks{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+ section{padding:64px 0}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .post{padding:16px;border-radius:12px}
+ .weeks{grid-template-columns:1fr}
+ nav .by{font-size:12px}
+ .post{aspect-ratio:auto;min-height:230px;gap:12px}
+ .post h3{font-size:17px}
+ .post .big{font-size:48px}
+ .post .k{font-size:9.5px;gap:6px}
+ .bars{font-size:11px;gap:5px}
+ .bars b{max-width:40%}
+ .phone{width:290px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><span class="wm">ClanX</span><span class="by">a concept by <b>Dhruv Paleja</b></span></div></nav>
+
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <span class="tag" style="color:var(--mint)">For the Social Media Intern (Instagram) role</span>
+   <h1>Recruiters who get tech, <em>now on Instagram.</em></h1>
+   <p>You're hiring someone to grow ClanX on Instagram. So I started. Here is a first grid, three Reels you can shoot on a phone this week, and a 30-day plan, all built from your own job board.</p>
+   <div class="btns"><a class="btn p" href="#grid">See the grid</a><a class="btn g" href="#reels">Read the Reel scripts</a></div>
+   <p class="note">Unofficial concept. Not made by or for ClanX. Roles taken from jobs.clanx.ai on 9 Dec 2026.</p>
+  </div>
+  <div class="phone" aria-hidden="true">
+   <div class="ig-top"><div class="ig-av"><span class="wm" style="font-size:15px">ClanX</span></div>
+    <div><div class="ig-name">clanx</div><div style="font-size:12px;color:#555">Recruiting · India</div></div></div>
+   <div class="ig-bio"><b>Engineers turned recruiters :)</b><br>AI, backend and product roles at teams that ship.<br>New roles every week ↓</div>
+   <div class="ig-hl"><span><i></i>Open roles</span><span><i style="background:var(--cream)"></i>How we work</span><span><i style="background:var(--blue)"></i>Placed</span><span><i style="background:var(--ink)"></i>Ask us</span></div>
+   <div class="mini">
+    <div class="d"></div><div class="b"></div><div class="m"></div>
+    <div class="c"></div><div class="d"></div><div class="b"></div>
+    <div class="m"></div><div class="c"></div><div class="d"></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section id="grid">
+ <div class="wrap">
+  <span class="tag">01 · The first nine posts</span>
+  <h2>A grid that reads like your website talks.</h2>
+  <p class="lede">Your site says "Recruiters who actually understand tech? Yes, we exist." and your X says "engineers turned recruiter :)". That voice is the account. Tap any post to see what it is and how it's made.</p>
+  <div class="grid" id="g">
+   <div class="post d" data-i="0"><div class="k"><span>Reel</span><span>▶</span></div><h3>Recruiters who actually understand tech?</h3><small>Yes, we exist.</small></div>
+   <div class="post b" data-i="1"><div class="k"><span>Carousel</span><span>1/6</span></div><div class="big">28</div><h3>roles open right now.</h3></div>
+   <div class="post m" data-i="2"><div class="k"><span>Reel</span><span>▶</span></div><h3>Where the AI jobs are this week</h3>
+    <div class="bars"><div><b style="width:81px"></b>Bengaluru 9</div><div><b style="width:72px"></b>Gurugram 8</div><div><b style="width:54px"></b>Remote 6</div><div><b style="width:36px"></b>Mumbai 4</div></div></div>
+   <div class="post c" data-i="3"><div class="k"><span>Role card</span><span>Gurugram</span></div><h3>Senior AI Engineer, Voice</h3><small>Swipe for what the team builds →</small></div>
+   <div class="post d" data-i="4"><div class="k"><span>Reel</span><span>▶</span></div><h3>ai ai ai<br>and some more ai.</h3><small>A recruiter's inbox, Monday 9am</small></div>
+   <div class="post b" data-i="5"><div class="k"><span>Role card</span><span>Mumbai / Bengaluru</span></div><h3>Forward Deployed Engineer</h3><small>What "forward deployed" really means →</small></div>
+   <div class="post m" data-i="6"><div class="k"><span>Carousel</span><span>1/7</span></div><h3>5 questions to ask before you join an AI startup</h3></div>
+   <div class="post c" data-i="7"><div class="k"><span>Reel</span><span>▶</span></div><h3>I used to write code. Now I read yours.</h3><small>Day in the life</small></div>
+   <div class="post d" data-i="8"><div class="k"><span>Carousel</span><span>Remote</span></div><h3>6 remote roles.<br>Zero commute.</h3><small>Sales, AI, DevOps and more →</small></div>
+  </div>
+  <div class="detail" id="det"><h4></h4><p></p></div>
+  <p class="hint">Tap a post to see the brief.</p>
+ </div>
+</section>
+
+<section id="reels">
+ <div class="wrap">
+  <span class="tag">02 · Three Reels for this week</span>
+  <h2>Shot on a phone. No studio, no actors.</h2>
+  <p class="lede">Each one has the hook, the shots, on-screen text and the caption. One of your recruiters on camera is enough.</p>
+  <div class="reels">
+   <div class="reel">
+    <span class="lbl">Reel 1 · the intro</span>
+    <div class="hook">"Recruiters who actually understand tech? Yes, we exist."</div>
+    <ol>
+     <li>Open on a phone screen: a recruiter DM that says "Hi, saw your Java profile" to a Python dev. Text: <i>we've all had this one.</i></li>
+     <li>Cut to a ClanX recruiter at their desk: "We used to be engineers. So we read your GitHub before we message you."</li>
+     <li>Quick cuts of three real open roles on jobs.clanx.ai, scrolling.</li>
+     <li>End card: "New roles every week. Link in bio."</li>
+    </ol>
+    <div class="cap">Caption: Engineers turned recruiters :) We only message you about roles that fit what you actually build. This week's list is in our bio.</div>
+    <span class="len">About 20 seconds · trending low-key audio</span>
+   </div>
+   <div class="reel">
+    <span class="lbl">Reel 2 · the useful one</span>
+    <div class="hook">"Where the AI jobs are this week, from our own board."</div>
+    <ol>
+     <li>Green-screen over a map of India. Text pops city by city: Bengaluru 9, Gurugram 8, Remote 6, Mumbai 4.</li>
+     <li>One line per city on what kind of roles: "Gurugram is heavy on AI and voice."</li>
+     <li>"And six of them you can do from home."</li>
+     <li>End: "Comment your city and we'll send you the list."</li>
+    </ol>
+    <div class="cap">Caption: 28 open roles on our board today. Comment your city and we'll DM you the ones near you (or the remote ones).</div>
+    <span class="len">About 25 seconds · repeat every Monday with fresh numbers</span>
+   </div>
+   <div class="reel">
+    <span class="lbl">Reel 3 · the relatable one</span>
+    <div class="hook">"ai ai ai and some more ai."</div>
+    <ol>
+     <li>Your own X post as the opener, on screen.</li>
+     <li>A recruiter scrolls through a stack of AI job descriptions, deadpan, as the words pile up on screen.</li>
+     <li>Beat drop: "Okay but these ones are actually good." Flash three AI roles.</li>
+     <li>End on the recruiter shrugging at the camera.</li>
+    </ol>
+    <div class="cap">Caption: Every role is an AI role now. Here are the ones we'd actually take. Links in bio.</div>
+    <span class="len">About 12 seconds · built to be shared in dev group chats</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="plan">
+ <div class="wrap">
+  <span class="tag">03 · The first 30 days</span>
+  <h2>Post, watch, keep what works.</h2>
+  <div class="weeks">
+   <div class="wk"><span class="n">WEEK 1</span><h3>Set the voice</h3><ul><li>Bio, highlights and a pinned intro Reel</li><li>Posts 1 to 3 from the grid</li><li>Stories every day: a poll on "worst recruiter DM you got"</li></ul></div>
+   <div class="wk"><span class="n">WEEK 2</span><h3>Make it useful</h3><ul><li>The weekly "where the jobs are" Reel</li><li>Two role cards for the hardest-to-fill roles</li><li>Reply to every comment and DM the same day</li></ul></div>
+   <div class="wk"><span class="n">WEEK 3</span><h3>Faces on camera</h3><ul><li>"Engineer turned recruiter" day-in-the-life</li><li>Collab posts with engineers you've placed (with their OK)</li><li>One carousel of interview tips</li></ul></div>
+   <div class="wk"><span class="n">WEEK 4</span><h3>Read and repeat</h3><ul><li>Check which hooks held people past three seconds</li><li>Keep the two best formats, drop the rest</li><li>Reuse the top Reel on LinkedIn and X</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="me" id="me">
+ <div class="wrap">
+  <div>
+   <span class="tag" style="color:var(--mint)">04 · Who made this</span>
+   <h2>Hi, I'm Dhruv. I make Reels for growing accounts.</h2>
+   <p>I'm based in Mumbai and can join immediately. I plan, script and edit short videos in Premiere Pro, DaVinci Resolve and CapCut, and I write the hooks and captions myself.</p>
+   <p>Before this I was Head of Communications at Go Shoonya (2021 to 2025), the team behind six Guinness World Records, and I co-founded Soul Yatri, where I run content, community and YouTube.</p>
+   <div class="btns" style="margin-top:22px"><a class="btn p" href="https://yatrimedia.com" target="_blank" rel="noopener">My editing portfolio</a><a class="btn g" href="https://www.linkedin.com/in/dhruvpaleja" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="acc">
+   <div><b>@ek.nayi.baat</b><span>News and current affairs · content strategy, hooks and edits</span><span class="num">4,598 → 12,624</span><span>7 Sep to 26 Nov 2026</span></div>
+   <div><b>@singhtanisha15</b><span>Beauty · planned Reels, wrote hooks and captions</span><span class="num">20,555 → 57,534</span><span>same window</span></div>
+   <div><b>@astrobyashi</b><span>Astrology</span><span class="num">3,080 → 4,029</span><span>same window</span></div>
+   <p class="src">Public follower counts on the dates shown.</p>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><span>Made by Dhruv Paleja · chindhru@gmail.com</span><span>Unofficial concept. ClanX is a trademark of its owners.</span></div></footer>
+
+<script>
+const D=[
+["Reel · the intro","Your own homepage line as the hook. A recruiter on camera, three real roles, link in bio. Script below as Reel 1."],
+["Carousel · the weekly count","Slide 1 is the number of open roles. Slides 2 to 6 group them: AI, backend, mobile, product, remote. Refresh it every Monday from jobs.clanx.ai."],
+["Reel · where the jobs are","City split from your board on 9 Dec: Bengaluru 9, Gurugram 8, Remote 6, Mumbai 4 (plus one Mumbai or Bengaluru). Script below as Reel 2."],
+["Role card · Senior AI Engineer, Voice","One role per carousel: what the team builds, the stack, who'd love it, how to apply. Clean type on your cream, no stock photos."],
+["Reel · ai ai ai","Your X post from 6 Nov, turned into a 12-second meme Reel. Script below as Reel 3."],
+["Role card · Forward Deployed Engineer","Explain the job title in plain words first, since half the people who'd love it don't know what it means. Then the role."],
+["Carousel · 5 questions","Save-worthy advice from people who used to be engineers: runway, who you report to, how decisions get made, on-call, what shipped last month."],
+["Reel · day in the life","A recruiter who used to code, on a normal day: reading GitHub, a call, sending a shortlist. Faces build trust faster than graphics."],
+["Carousel · remote roles","Six remote roles on the board today, one per slide, last slide asks people to share it with a friend who wants to work from home."]];
+const det=document.getElementById('det');
+document.querySelectorAll('.post').forEach(p=>p.addEventListener('click',()=>{const d=D[+p.dataset.i];det.querySelector('h4').textContent=d[0];det.querySelector('p').textContent=d[1];det.classList.add('on');det.scrollIntoView({behavior:'smooth',block:'nearest'});}));
+</script>
+</body>
+</html>
